@@ -1,0 +1,43 @@
+{
+  "name": "commentline-cleaner",
+  "displayName": "CommentLine Cleaner",
+  "description": "Strips all comments from AI-generated code while preserving string literals, template literals, and URLs.",
+  "version": "0.1.0",
+  "publisher": "your-publisher-id",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Formatters", "Other"],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "commentline-cleaner.clean",
+        "title": "Clean AI Comments",
+        "category": "CommentLine"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "commentline-cleaner.clean",
+        "key": "ctrl+alt+/",
+        "mac": "cmd+alt+/",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile",
+    "test": "npm run compile && node out/test/cleaner.test.js",
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.24.0",
+    "typescript": "^5.3.0"
+  }
+}
